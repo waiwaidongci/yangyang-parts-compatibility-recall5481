@@ -1,0 +1,22 @@
+@base = http://127.0.0.1:19405
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/register_printer
+Content-Type: application/json
+
+{
+  "model_code": "NX-100",
+  "series": "NX",
+  "region": "EU",
+  "generation": 2,
+  "aliases": [
+    "Office NX"
+  ]
+}

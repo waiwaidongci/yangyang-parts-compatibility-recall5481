@@ -1,0 +1,326 @@
+[
+  {
+    "action": "register_printer",
+    "data": {
+      "model_code": "NX-100",
+      "series": "NX",
+      "region": "EU",
+      "generation": 2,
+      "aliases": [
+        "Office NX"
+      ]
+    },
+    "expect": {
+      "model_code": "NX-100"
+    }
+  },
+  {
+    "action": "register_printer",
+    "data": {
+      "model_code": "NX-200",
+      "series": "NX",
+      "region": "EU",
+      "generation": 3
+    },
+    "expect": {
+      "model_code": "NX-200"
+    }
+  },
+  {
+    "action": "resolve_printer",
+    "data": {
+      "printer": "office-NX"
+    },
+    "expect": {
+      "matched_alias": "Office NX"
+    }
+  },
+  {
+    "action": "register_part",
+    "data": {
+      "part_code": "ROLLER-OLD",
+      "category": "roller",
+      "interface": "FEED-14",
+      "status": "retired"
+    },
+    "expect": {
+      "status": "retired"
+    }
+  },
+  {
+    "action": "register_part",
+    "data": {
+      "part_code": "ROLLER-A",
+      "category": "roller",
+      "interface": "FEED-14"
+    },
+    "expect": {
+      "status": "available"
+    }
+  },
+  {
+    "action": "register_part",
+    "data": {
+      "part_code": "ROLLER-B",
+      "category": "roller",
+      "interface": "FEED-14"
+    },
+    "expect": {
+      "status": "available"
+    }
+  },
+  {
+    "action": "register_part",
+    "data": {
+      "part_code": "ROLLER-C",
+      "category": "roller",
+      "interface": "FEED-14",
+      "region": "NA"
+    },
+    "expect": {
+      "region": "NA"
+    }
+  },
+  {
+    "action": "add_supersession",
+    "data": {
+      "route_id": "RT-A",
+      "prior_part": "ROLLER-OLD",
+      "next_part": "ROLLER-A",
+      "bulletin": "SPARE-RT-A"
+    },
+    "expect": {
+      "active": true
+    }
+  },
+  {
+    "action": "add_supersession",
+    "data": {
+      "route_id": "RT-B",
+      "prior_part": "ROLLER-A",
+      "next_part": "ROLLER-B",
+      "bulletin": "SPARE-RT-B"
+    },
+    "expect": {
+      "active": true
+    }
+  },
+  {
+    "action": "supersession_paths",
+    "data": {
+      "prior_part": "ROLLER-OLD",
+      "max_hops": 2
+    },
+    "expect": {
+      "path_count": 2
+    }
+  },
+  {
+    "action": "recall_parts",
+    "data": {
+      "printer": "Ｏｆｆｉｃｅ ＮＸ",
+      "installed_part": "ROLLER-OLD"
+    },
+    "expect": {
+      "candidate_count": 0
+    }
+  },
+  {
+    "action": "record_fitment",
+    "data": {
+      "note_id": "N-1",
+      "part_code": "ROLLER-A",
+      "scope": "model",
+      "target": "NX-100",
+      "source": "manufacturer",
+      "reference": "SVC-NX-42",
+      "outcome": "fits",
+      "explanation": "Approved for this feed assembly.",
+      "expected_revision": 0
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "record_fitment",
+    "data": {
+      "note_id": "N-2",
+      "part_code": "ROLLER-B",
+      "scope": "series",
+      "target": "NX",
+      "source": "manufacturer",
+      "reference": "SVC-NX-42",
+      "outcome": "fits",
+      "explanation": "Approved for this feed assembly.",
+      "expected_revision": 0,
+      "maximum_generation": 2
+    },
+    "expect": {
+      "revision": 1,
+      "maximum_generation": 2
+    }
+  },
+  {
+    "action": "record_fitment",
+    "data": {
+      "note_id": "N-3",
+      "part_code": "ROLLER-C",
+      "scope": "model",
+      "target": "NX-100",
+      "source": "manufacturer",
+      "reference": "SVC-NX-42",
+      "outcome": "fits",
+      "explanation": "Approved for this feed assembly.",
+      "expected_revision": 0
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "recall_parts",
+    "data": {
+      "printer": "Ｏｆｆｉｃｅ ＮＸ",
+      "installed_part": "ROLLER-OLD"
+    },
+    "expect": {
+      "candidate_codes": [
+        "ROLLER-A",
+        "ROLLER-B"
+      ],
+      "counts": {
+        "compatible": 2,
+        "blocked": 1,
+        "needs_review": 0
+      }
+    }
+  },
+  {
+    "action": "inspect_exclusions",
+    "data": {
+      "printer": "Ｏｆｆｉｃｅ ＮＸ",
+      "installed_part": "ROLLER-OLD"
+    },
+    "expect": {
+      "excluded_codes": [
+        "ROLLER-C"
+      ],
+      "reason_counts": {
+        "region_mismatch": 1
+      }
+    }
+  },
+  {
+    "action": "explain_fitment",
+    "data": {
+      "printer": "Ｏｆｆｉｃｅ ＮＸ",
+      "installed_part": "ROLLER-OLD",
+      "part_code": "ROLLER-A"
+    },
+    "expect": {
+      "decision": "compatible",
+      "confidence": "model_confirmed"
+    }
+  },
+  {
+    "action": "compare_printers",
+    "data": {
+      "printers": [
+        "NX-100",
+        "NX-200"
+      ],
+      "part_code": "ROLLER-B"
+    },
+    "expect": {
+      "compatible_models": [
+        "NX-100"
+      ]
+    }
+  },
+  {
+    "action": "record_fitment",
+    "data": {
+      "note_id": "N-1",
+      "part_code": "ROLLER-A",
+      "scope": "model",
+      "target": "NX-100",
+      "source": "manufacturer",
+      "reference": "SVC-NX-42",
+      "outcome": "blocks",
+      "explanation": "Updated clearance measurement fails.",
+      "expected_revision": 1
+    },
+    "expect": {
+      "revision": 2
+    }
+  },
+  {
+    "action": "fitment_history",
+    "data": {
+      "note_id": "N-1",
+      "limit": 1
+    },
+    "expect": {
+      "next_after_revision": 1
+    }
+  },
+  {
+    "action": "recall_parts",
+    "data": {
+      "printer": "Ｏｆｆｉｃｅ ＮＸ",
+      "installed_part": "ROLLER-OLD"
+    },
+    "expect": {
+      "candidate_codes": [
+        "ROLLER-B"
+      ]
+    }
+  },
+  {
+    "action": "update_supersession",
+    "data": {
+      "route_id": "RT-A",
+      "active": false,
+      "expected_revision": 1
+    },
+    "expect": {
+      "route_revision": 2,
+      "active": false
+    }
+  },
+  {
+    "action": "recall_parts",
+    "data": {
+      "printer": "Ｏｆｆｉｃｅ ＮＸ",
+      "installed_part": "ROLLER-OLD",
+      "route_only": true
+    },
+    "expect": {
+      "candidate_count": 0
+    }
+  },
+  {
+    "action": "recall_parts",
+    "data": {
+      "printer": "Ｏｆｆｉｃｅ ＮＸ",
+      "installed_part": "ROLLER-OLD"
+    },
+    "expect": {
+      "candidate_codes": [
+        "ROLLER-B"
+      ]
+    }
+  },
+  {
+    "action": "affected_printers",
+    "data": {
+      "note_id": "N-2"
+    },
+    "expect": {
+      "covered_models": [
+        "NX-100"
+      ]
+    }
+  }
+]
