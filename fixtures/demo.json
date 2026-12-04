@@ -322,5 +322,240 @@
         "NX-100"
       ]
     }
+  },
+  {
+    "action": "register_part",
+    "data": {
+      "part_code": "ROLLER-D",
+      "category": "roller",
+      "interface": "FEED-14"
+    },
+    "expect": {
+      "status": "available"
+    }
+  },
+  {
+    "action": "register_part",
+    "data": {
+      "part_code": "ROLLER-E",
+      "category": "roller",
+      "interface": "FEED-14"
+    },
+    "expect": {
+      "status": "available"
+    }
+  },
+  {
+    "action": "register_part",
+    "data": {
+      "part_code": "ROLLER-F",
+      "category": "roller",
+      "interface": "FEED-14"
+    },
+    "expect": {
+      "status": "available"
+    }
+  },
+  {
+    "action": "add_supersession",
+    "data": {
+      "route_id": "RT-C",
+      "prior_part": "ROLLER-OLD",
+      "next_part": "ROLLER-B",
+      "bulletin": "SPARE-RT-C"
+    },
+    "expect": {
+      "active": true
+    }
+  },
+  {
+    "action": "add_supersession",
+    "data": {
+      "route_id": "RT-D",
+      "prior_part": "ROLLER-B",
+      "next_part": "ROLLER-D",
+      "bulletin": "SPARE-RT-D"
+    },
+    "expect": {
+      "active": true
+    }
+  },
+  {
+    "action": "record_fitment",
+    "data": {
+      "note_id": "N-4",
+      "part_code": "ROLLER-D",
+      "scope": "model",
+      "target": "NX-100",
+      "source": "bench",
+      "reference": "SVC-NX-42",
+      "outcome": "fits",
+      "explanation": "Bench verified for this feed assembly.",
+      "expected_revision": 0
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "record_fitment",
+    "data": {
+      "note_id": "N-5",
+      "part_code": "ROLLER-E",
+      "scope": "model",
+      "target": "NX-100",
+      "source": "manufacturer",
+      "reference": "SVC-NX-42",
+      "outcome": "fits",
+      "explanation": "Approved for this feed assembly.",
+      "expected_revision": 0
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "record_fitment",
+    "data": {
+      "note_id": "N-6",
+      "part_code": "ROLLER-F",
+      "scope": "model",
+      "target": "NX-100",
+      "source": "bench",
+      "reference": "SVC-NX-42",
+      "outcome": "fits",
+      "explanation": "Bench verified for this feed assembly.",
+      "expected_revision": 0
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "open_experiment",
+    "data": {
+      "experiment_id": "EXP-1",
+      "printer": "Office NX",
+      "installed_part": "ROLLER-OLD",
+      "page_size": 1
+    },
+    "expect": {
+      "pool_size": 4,
+      "page_size": 1,
+      "evidence_order": [
+        "ROLLER-E",
+        "ROLLER-D",
+        "ROLLER-F",
+        "ROLLER-B"
+      ],
+      "distance_order": [
+        "ROLLER-B",
+        "ROLLER-D",
+        "ROLLER-E",
+        "ROLLER-F"
+      ]
+    }
+  },
+  {
+    "action": "fetch_experiment_page",
+    "data": {
+      "experiment_id": "EXP-1",
+      "page_index": 0
+    },
+    "expect": {
+      "page_index": 0,
+      "has_more": true
+    }
+  },
+  {
+    "action": "update_part_status",
+    "data": {
+      "part_code": "ROLLER-F",
+      "status": "hold",
+      "expected_revision": 1
+    },
+    "expect": {
+      "status": "hold"
+    }
+  },
+  {
+    "action": "fetch_experiment_page",
+    "data": {
+      "experiment_id": "EXP-1",
+      "page_index": 1
+    },
+    "expect": {
+      "page_index": 1,
+      "has_more": false
+    }
+  },
+  {
+    "action": "confirm_selection",
+    "data": {
+      "experiment_id": "EXP-1",
+      "part_code": "ROLLER-D",
+      "repair_ref": "WO-771"
+    },
+    "expect": {
+      "pair_index": 1,
+      "side": "distance",
+      "pair_complete": false,
+      "scored": false
+    }
+  },
+  {
+    "action": "update_part_status",
+    "data": {
+      "part_code": "ROLLER-F",
+      "status": "available",
+      "expected_revision": 2
+    },
+    "expect": {
+      "status": "available"
+    }
+  },
+  {
+    "action": "fetch_experiment_page",
+    "data": {
+      "experiment_id": "EXP-1",
+      "page_index": 1
+    },
+    "expect": {
+      "page_index": 1,
+      "has_more": false
+    }
+  },
+  {
+    "action": "update_part_status",
+    "data": {
+      "part_code": "ROLLER-D",
+      "status": "hold",
+      "expected_revision": 1
+    },
+    "expect": {
+      "status": "hold"
+    }
+  },
+  {
+    "action": "experiment_results",
+    "data": {
+      "experiment_id": "EXP-1"
+    },
+    "expect": {
+      "sides": {
+        "evidence": {
+          "shown": 2,
+          "scored_pairs": 2,
+          "selected": 0,
+          "pending_confirmations": 0
+        },
+        "distance": {
+          "shown": 2,
+          "scored_pairs": 2,
+          "selected": 1,
+          "pending_confirmations": 0
+        }
+      }
+    }
   }
 ]

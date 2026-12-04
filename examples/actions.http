@@ -20,3 +20,48 @@ Content-Type: application/json
     "Office NX"
   ]
 }
+
+###
+
+POST {{base}}/v1/actions/open_experiment
+Content-Type: application/json
+Idempotency-Key: exp-open-1
+
+{
+  "experiment_id": "EXP-1",
+  "printer": "Office NX",
+  "installed_part": "ROLLER-OLD",
+  "page_size": 2
+}
+
+###
+
+POST {{base}}/v1/actions/fetch_experiment_page
+Content-Type: application/json
+Idempotency-Key: exp-page-0
+
+{
+  "experiment_id": "EXP-1",
+  "page_index": 0
+}
+
+###
+
+POST {{base}}/v1/actions/confirm_selection
+Content-Type: application/json
+Idempotency-Key: exp-confirm-wo-771
+
+{
+  "experiment_id": "EXP-1",
+  "part_code": "ROLLER-D",
+  "repair_ref": "WO-771"
+}
+
+###
+
+POST {{base}}/v1/actions/experiment_results
+Content-Type: application/json
+
+{
+  "experiment_id": "EXP-1"
+}

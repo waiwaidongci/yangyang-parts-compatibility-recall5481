@@ -1,11 +1,12 @@
-"""Expose catalog maintenance, fitment evidence, and substitute recall."""
-from . import catalog, records, retrieval, substitution
+"""Expose catalog maintenance, fitment evidence, substitute recall, and ranking trials."""
+from . import catalog, experiment, records, retrieval, substitution
 
 
 def configure(db):
     catalog.configure(db)
     records.configure(db)
     substitution.configure(db)
+    experiment.configure(db)
 
 
 def _fields(data, required, optional=()):
@@ -117,9 +118,35 @@ def compare_printers(db, data):
     return retrieval.compare_models(db, data)
 
 
+def open_experiment(db, data):
+    _fields(data, ("experiment_id", "printer", "installed_part"),
+            ("category", "limit", "max_hops", "minimum_confidence", "page_size"))
+    return experiment.create(db, data)
+
+
+def fetch_experiment_page(db, data):
+    _fields(data, ("experiment_id", "page_index"))
+    return experiment.fetch_page(db, data)
+
+
+def confirm_selection(db, data):
+    _fields(data, ("experiment_id", "part_code"), ("repair_ref",))
+    return experiment.confirm(db, data)
+
+
+def experiment_results(db, data):
+    _fields(data, ("experiment_id",))
+    return experiment.results(db, data)
+
+
 ACTIONS = {action.__name__: action for action in (
     register_printer, resolve_printer, register_part, part_details, update_part_status, record_fitment, fitment_history,
     evidence_coverage, affected_printers, add_supersession, update_supersession, supersession_paths,
     terminal_supersessions, prior_parts, recall_parts,
     inspect_exclusions, explain_fitment, compatible_interfaces, compare_printers,
+    open_experiment, fetch_experiment_page, confirm_selection, experiment_results,
 )}
+
+# Writes that allocate positions or record outcomes honor Idempotency-Key receipts.
+# Reads such as experiment_results stay volatile and always see current state.
+REPLAY_ACTIONS = frozenset({"open_experiment", "fetch_experiment_page", "confirm_selection"})

@@ -29,3 +29,22 @@
 | 23 | `recall_parts` | candidate_count |
 | 24 | `recall_parts` | candidate_codes |
 | 25 | `affected_printers` | covered_models |
+| 26 | `register_part` | status |
+| 27 | `register_part` | status |
+| 28 | `register_part` | status |
+| 29 | `add_supersession` | active |
+| 30 | `add_supersession` | active |
+| 31 | `record_fitment` | revision |
+| 32 | `record_fitment` | revision |
+| 33 | `record_fitment` | revision |
+| 34 | `open_experiment` | pool_size, evidence_order, distance_order |
+| 35 | `fetch_experiment_page` | page_index, has_more |
+| 36 | `update_part_status` | status |
+| 37 | `fetch_experiment_page` | page_index, has_more |
+| 38 | `confirm_selection` | pair_index, side, scored |
+| 39 | `update_part_status` | status |
+| 40 | `fetch_experiment_page` | page_index, has_more |
+| 41 | `update_part_status` | status |
+| 42 | `experiment_results` | sides |
+
+步骤 34–42 演示排名对比试验：两种排序共用同一次召回快照；ROLLER-F 停供使第二对只剩 distance 一侧，其确认先挂起；ROLLER-F 恢复供货后该对补齐，确认计入比分；ROLLER-D 之后停供不影响已记的确认。
